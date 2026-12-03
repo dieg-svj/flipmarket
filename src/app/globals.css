@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Evita que el contenido de una rejilla la ensanche más que la pantalla (móvil). */
+@layer base {
+  .grid > * { min-width: 0; }
+}
+
 :root { color-scheme: light; }
 html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 body { @apply bg-white text-ink; font-feature-settings: "ss01", "cv11"; }

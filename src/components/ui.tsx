@@ -126,7 +126,7 @@ export function Notice({ tone = "info", title, children, className }: { tone?: "
   return (
     <div className={cn("flex gap-3 rounded-2xl border p-4 text-sm", map.cls, className)}>
       <map.Icon className="mt-0.5 h-4 w-4 shrink-0" />
-      <div>
+      <div className="min-w-0">
         {title && <p className="font-semibold">{title}</p>}
         <div className={title ? "mt-0.5" : ""}>{children}</div>
       </div>
@@ -139,7 +139,7 @@ export function PendingConfig({ service, envVars, children }: { service: string;
     <Notice tone="pending" title={`${service} · pendiente de configuración`}>
       {children}
       <p className="mt-1 text-xs text-neutral-500">
-        Variables necesarias: {envVars.map((v) => <code key={v} className="mr-1 rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[11px]">{v}</code>)}
+        Variables necesarias: {envVars.map((v) => <code key={v} className="mr-1 inline-block break-all rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[11px]">{v}</code>)}
       </p>
     </Notice>
   );

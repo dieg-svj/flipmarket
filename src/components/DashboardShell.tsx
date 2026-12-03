@@ -25,8 +25,8 @@ export function DashboardShell({ nav, title, requireAdmin, children }: { nav: Na
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-10">
-      <div className="grid gap-8 lg:grid-cols-[230px_1fr]">
-        <aside>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[230px_minmax(0,1fr)]">
+        <aside className="min-w-0">
           <p className="mb-3 hidden px-3 text-xs font-semibold uppercase tracking-[.18em] text-neutral-400 lg:block">{title}</p>
           <nav className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:px-0">
             {nav.map((n) => (

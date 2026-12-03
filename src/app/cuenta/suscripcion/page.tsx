@@ -91,7 +91,7 @@ function Subscription() {
       <Card className="mt-6 overflow-hidden">
         <h2 className="p-6 pb-3 font-semibold">Historial de pagos</h2>
         {(payments.data ?? []).length === 0 ? <p className="px-6 pb-6 text-sm text-neutral-500">Sin pagos todavía.</p> : (
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full min-w-[480px] text-sm">
             <tbody>
               {payments.data!.map((p) => (
                 <tr key={p.id} className="border-t border-neutral-100">
@@ -102,7 +102,7 @@ function Subscription() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </Card>
       {!isDemoMode && <Notice className="mt-6">Los pagos se procesan de forma segura con Stripe. FLIPMARKET no almacena datos de tarjetas.</Notice>}
