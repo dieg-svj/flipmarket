@@ -21,8 +21,6 @@ export const integrationStatus = () => ({
   stripeWebhook: Boolean(serverEnv.stripeWebhookSecret),
   // Solo indica si el formato parece correcto; nunca expone el valor.
   stripeWebhookFormatOk: /^whsec_[A-Za-z0-9]+$/.test(serverEnv.stripeWebhookSecret),
-  // Pista de diagnóstico: solo los 6 primeros caracteres (prefijo público) y la longitud.
-  stripeWebhookHint: { start: serverEnv.stripeWebhookSecret.slice(0, 6), length: serverEnv.stripeWebhookSecret.length },
   stripeKeyFormatOk: /^(sk|rk)_(test|live)_[A-Za-z0-9]+$/.test(serverEnv.stripeSecret),
   ebay: Boolean(serverEnv.ebayClientId && serverEnv.ebayClientSecret),
 });

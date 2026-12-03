@@ -61,7 +61,9 @@ export async function POST(req: Request) {
         current_period_end: periodEnd ? new Date(periodEnd * 1000).toISOString() : null,
       };
       const q = admin.from("profiles").update(patch);
-      await (userId ? q.eq("id", userId) : q.eq("stripe_customer_id", sub.customer as string));
+      const { error } = await (userId ? q.eq("id", userId) : q.eq("stripe_customer_id", sub.customer as string));
+      // Si no se pudo guardar, devolvemos 500 para que Stripe reintente el aviso.
+      if (error) { console.error("webhook: no se pudo actualizar el plan", error.message); return json({ error: "No se pudo guardar" }, 500); }
       break;
     }
     case "invoice.paid":
