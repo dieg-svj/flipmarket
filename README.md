@@ -18,7 +18,7 @@ Cuentas demo (contraseña `demo1234`): `vendedor@flipmarket.demo` (Pro),
 
 ## Pasar a producción
 
-1. **Supabase**: crea un proyecto, ejecuta `supabase/migrations/0001_flipmarket.sql` en el SQL Editor.
+1. **Supabase**: crea un proyecto y ejecuta en el SQL Editor, en orden, `supabase/migrations/0001_flipmarket.sql` y `0002_grants.sql`.
    Rellena `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y `SUPABASE_SERVICE_ROLE_KEY`.
    En Auth → URL Configuration añade `<SITE_URL>/auth/nueva-contrasena` como redirect.
    Primer admin: `update public.profiles set role = 'admin' where email = 'tu@email.com';`
