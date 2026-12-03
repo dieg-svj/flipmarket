@@ -69,7 +69,7 @@ export function AdLabel({ className }: { className?: string }) {
   );
 }
 
-const fieldCls = "w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-neutral-400 transition focus:border-ink focus:outline-none focus:ring-4 focus:ring-lime-400/30 disabled:bg-neutral-50";
+const fieldCls = "w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-base sm:text-sm text-ink placeholder:text-neutral-400 transition focus:border-ink focus:outline-none focus:ring-4 focus:ring-lime-400/30 disabled:bg-neutral-50";
 export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...p }, ref) {
   return <input ref={ref} className={cn(fieldCls, className)} {...p} />;
 });

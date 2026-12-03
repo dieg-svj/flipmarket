@@ -189,7 +189,7 @@ function Mini({ label, v, set, hint }: { label: string; v: string; set: (s: stri
   return (
     <label className="block">
       <span className="mb-1 block text-xs font-medium text-neutral-600">{label}</span>
-      <input type="number" min="0" step="0.01" value={v} onChange={(e) => set(e.target.value)} className="w-full rounded-xl border border-neutral-200 px-3 py-2 font-mono text-sm focus:border-ink focus:outline-none" />
+      <input type="number" min="0" step="0.01" value={v} onChange={(e) => set(e.target.value)} className="w-full rounded-xl border border-neutral-200 px-3 py-2 font-mono text-base sm:text-sm focus:border-ink focus:outline-none" />
       {hint && <span className="mt-0.5 block text-[10px] text-neutral-400">{hint}</span>}
     </label>
   );

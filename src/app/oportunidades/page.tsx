@@ -33,10 +33,10 @@ export default function OpportunitiesPage() {
             </Select>
           </label>
           <label className="text-xs text-neutral-500">Envío (€)
-            <input type="number" min={0} value={ship} onChange={(e) => setShip(Number(e.target.value) || 0)} className="mt-1 block h-10 w-24 rounded-2xl border border-neutral-200 px-3 text-sm text-ink" />
+            <input type="number" min={0} value={ship} onChange={(e) => setShip(Number(e.target.value) || 0)} className="mt-1 block h-10 w-24 rounded-2xl border border-neutral-200 px-3 text-base text-ink sm:text-sm" />
           </label>
           <label className="text-xs text-neutral-500">Comisión venta (%)
-            <input type="number" min={0} max={50} value={fee} onChange={(e) => setFee(Number(e.target.value) || 0)} className="mt-1 block h-10 w-24 rounded-2xl border border-neutral-200 px-3 text-sm text-ink" />
+            <input type="number" min={0} max={50} value={fee} onChange={(e) => setFee(Number(e.target.value) || 0)} className="mt-1 block h-10 w-24 rounded-2xl border border-neutral-200 px-3 text-base text-ink sm:text-sm" />
           </label>
         </div>
       </div>
