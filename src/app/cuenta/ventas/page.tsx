@@ -24,7 +24,7 @@ export default function SalesPage() {
 
   return (
     <div>
-      <PageTitle title="Mis ventas" subtitle="Solicitudes de compra, consultas y ventas completadas." />
+      <PageTitle title="Ofertas y consultas" subtitle="Ofertas de compra y preguntas sobre tus productos. Los pagos con tarjeta están en Pedidos." />
       <div className="mb-6 grid grid-cols-3 gap-3">
         <StatTile accent label="Ventas completadas" value={done.length} />
         <StatTile label="Ingresos" value={money(done.reduce((a, r) => a + (r.offer_price ?? 0), 0))} />

@@ -481,6 +481,17 @@ export const demoApi: DataApi = {
     return db.payments.filter((p) => p.user_id === u.id).sort((a, b) => b.created_at.localeCompare(a.created_at));
   },
 
+  // Los pagos con tarjeta entre comprador y vendedor no existen en modo demo.
+  async listOrders() {
+    return [];
+  },
+  async markOrderShipped() {
+    throw new ApiError("Los pedidos con tarjeta no están disponibles en modo demo.", "not_demo");
+  },
+  async markOrderDelivered() {
+    throw new ApiError("Los pedidos con tarjeta no están disponibles en modo demo.", "not_demo");
+  },
+
   async reportProduct({ product_id, reason, details }) {
     const db = await load();
     const u = await me(db);

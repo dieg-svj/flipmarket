@@ -2,12 +2,14 @@
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
-import { BadgeCheck, Calculator, Eye, Flag, Heart, MapPin, MessageCircle, ShoppingBag, Truck, Package, Info } from "lucide-react";
+import { BadgeCheck, Calculator, Eye, Flag, Heart, MapPin, MessageCircle, ShoppingBag, Truck, Package, Info, CreditCard, ShieldCheck } from "lucide-react";
 import { api } from "@/lib/data";
 import { useAsync } from "@/lib/useAsync";
 import { categoryLabel, conditionLabel, REPORT_REASONS } from "@/lib/constants";
 import { money, timeAgo } from "@/lib/format";
 import { useAuth } from "@/components/AuthProvider";
+import { buyProduct } from "@/lib/billing";
+import { isDemoMode } from "@/lib/config";
 import { ProductImage } from "@/components/ProductArt";
 import { ProductCard } from "@/components/ProductCard";
 import { AdLabel, Badge, Button, ButtonLink, Field, Input, Modal, Notice, PageLoader, EmptyState, Select, Textarea, cn, useToast } from "@/components/ui";
@@ -26,6 +28,7 @@ function ProductView() {
   const related = useAsync(async () => (p ? (await api.listProducts({ category: p.category, limit: 5 })).filter((x) => x.id !== p.id).slice(0, 4) : []), [p?.id]);
   const [img, setImg] = useState(0);
   const [modal, setModal] = useState<"question" | "purchase" | "report" | null>(null);
+  const [buying, setBuying] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -42,6 +45,15 @@ function ProductView() {
   const imgs = p.images.length ? p.images : [""];
 
   const needLogin = () => { toast("Inicia sesión para continuar", "error"); };
+  const canPayByCard = !isDemoMode && !!p.store?.card_payments && p.status === "active" && p.stock > 0 && Math.round(p.price * 100) >= 50;
+  async function buyNow() {
+    if (!user) return needLogin();
+    setBuying(true);
+    const r = await buyProduct(p!.id);
+    if (r.kind === "redirect") { location.href = r.url; return; }
+    toast(r.kind === "demo" ? "No disponible en modo demo." : r.message, "error");
+    setBuying(false);
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
@@ -89,7 +101,14 @@ function ProductView() {
               <ButtonLink href={`/cuenta/productos/${p.id}`} variant="dark" size="lg">Editar anuncio</ButtonLink>
             ) : p.status === "active" ? (
               <>
-                <Button size="lg" variant="dark" onClick={() => (user ? setModal("purchase") : needLogin())}><ShoppingBag className="h-4 w-4" /> Solicitar compra</Button>
+                {canPayByCard ? (
+                  <>
+                    <Button size="lg" variant="dark" loading={buying} onClick={buyNow}><CreditCard className="h-4 w-4" /> Comprar ahora</Button>
+                    <Button size="lg" variant="outline" onClick={() => (user ? setModal("purchase") : needLogin())}><ShoppingBag className="h-4 w-4" /> Hacer oferta</Button>
+                  </>
+                ) : (
+                  <Button size="lg" variant="dark" onClick={() => (user ? setModal("purchase") : needLogin())}><ShoppingBag className="h-4 w-4" /> Solicitar compra</Button>
+                )}
                 <Button size="lg" variant="outline" onClick={() => (user ? setModal("question") : needLogin())}><MessageCircle className="h-4 w-4" /> Consultar</Button>
               </>
             ) : null}
@@ -97,6 +116,7 @@ function ProductView() {
               <Heart className={cn("h-4 w-4", fav && "fill-current")} />
             </Button>
           </div>
+          {canPayByCard && !isOwner && <p className="mt-3 flex items-center gap-1.5 text-xs text-neutral-500"><ShieldCheck className="h-3.5 w-3.5" />Pago seguro con tarjeta a través de Stripe. Envío incluido en el precio.</p>}
           {!user && <p className="mt-3 text-sm text-neutral-500"><Link href="/auth/login" className="font-medium text-ink underline">Inicia sesión</Link> para comprar, consultar o guardar.</p>}
 
           {upside != null && (
@@ -177,7 +197,7 @@ function RequestModal({ open, kind, price, productId, onClose }: { open: boolean
         <Field label={kind === "purchase" ? "Mensaje (opcional)" : "Tu pregunta"}>
           <Textarea value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={1000} placeholder={kind === "purchase" ? "Ej.: ¿Podrías enviarlo esta semana?" : "Ej.: ¿Incluye la caja original?"} />
         </Field>
-        {kind === "purchase" && <Notice tone="pending">Esto no realiza ningún pago: envía tu oferta al vendedor. El pago dentro de FLIPMARKET (Stripe Connect) está pendiente de configuración; acordad el pago cuando el vendedor acepte.</Notice>}
+        {kind === "purchase" && <Notice tone="pending">Esto no realiza ningún pago: envía tu oferta al vendedor. Si la acepta, acordad juntos cómo pagar.</Notice>}
         <Button type="submit" variant="dark" className="w-full" loading={busy}>{kind === "purchase" ? "Enviar solicitud (sin pago)" : "Enviar"}</Button>
       </form>
     </Modal>

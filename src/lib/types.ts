@@ -32,6 +32,8 @@ export interface Store {
   avatar_url: string | null;
   location: string;
   verified: boolean;
+  /** La tienda acepta pago con tarjeta (Stripe Connect activo). Lo gestiona el servidor. */
+  card_payments?: boolean;
   created_at: string;
 }
 
@@ -58,7 +60,7 @@ export interface Product {
   is_demo: boolean;
   created_at: string;
   updated_at: string;
-  store?: Pick<Store, "id" | "slug" | "name" | "avatar_url" | "verified" | "location">;
+  store?: Pick<Store, "id" | "slug" | "name" | "avatar_url" | "verified" | "location" | "card_payments">;
 }
 
 /** Datos privados del vendedor: solo él los ve (RLS). */
@@ -165,4 +167,26 @@ export interface AdminStats {
   openReports: number;
   plans: Record<PlanId, number>;
   revenueCents: number;
+}
+
+export type OrderStatus = "paid" | "shipped" | "delivered" | "refund_pending" | "refunded";
+
+/** Pedido pagado con tarjeta (Stripe Connect). Lo crea el webhook. */
+export interface Order {
+  id: string;
+  product_id: string | null;
+  product_title: string;
+  buyer_id: string | null;
+  seller_id: string | null;
+  amount_cents: number;
+  fee_cents: number;
+  currency: string;
+  status: OrderStatus;
+  buyer_email: string;
+  shipping_name: string;
+  shipping_address: string;
+  tracking: string;
+  created_at: string;
+  updated_at: string;
+  product?: Pick<Product, "id" | "title" | "price" | "images" | "category"> | null;
 }

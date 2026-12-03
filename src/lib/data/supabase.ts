@@ -10,7 +10,7 @@ export function sb() {
   return client;
 }
 
-const STORE_COLS = "store:stores(id,slug,name,avatar_url,verified,location)";
+const STORE_COLS = "store:stores(id,slug,name,avatar_url,verified,location,card_payments)";
 const LITE = "product:products(id,title,price,images,category)";
 
 function check<T>(res: { data: T; error: { message: string } | null }): T {
@@ -256,6 +256,17 @@ export const supabaseApi: DataApi = {
   async listMyPayments() {
     const id = await uidOrThrow();
     return check(await sb().from("payments").select("*").eq("user_id", id).order("created_at", { ascending: false })) as any;
+  },
+
+  async listOrders(side) {
+    const id = await uidOrThrow();
+    return check(await sb().from("orders").select(`*, ${LITE}`).eq(side === "buyer" ? "buyer_id" : "seller_id", id).order("created_at", { ascending: false })) as any;
+  },
+  async markOrderShipped(id, tracking) {
+    check(await sb().from("orders").update({ status: "shipped", tracking: tracking.trim().slice(0, 200) }).eq("id", id));
+  },
+  async markOrderDelivered(id) {
+    check(await sb().from("orders").update({ status: "delivered" }).eq("id", id));
   },
 
   async reportProduct({ product_id, reason, details }) {

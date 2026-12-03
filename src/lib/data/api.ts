@@ -1,6 +1,6 @@
 import type {
   AdminStats, Campaign, CampaignStatus, CampaignType, PlanId, Product, ProductFilters, ProductPrivate,
-  ProductStatus, Payment, Profile, Report, ReportStatus, RequestStatus, Role, SellerStats, Store, TradeRequest,
+  Order, ProductStatus, Payment, Profile, Report, ReportStatus, RequestStatus, Role, SellerStats, Store, TradeRequest,
 } from "../types";
 
 export type ProductInput = Pick<
@@ -74,6 +74,11 @@ export interface DataApi {
   changePlanDemo(plan: PlanId): Promise<void>;
   cancelPlanDemo(): Promise<void>;
   listMyPayments(): Promise<Payment[]>;
+
+  // ── Pedidos pagados con tarjeta (Stripe Connect)
+  listOrders(side: "buyer" | "seller"): Promise<Order[]>;
+  markOrderShipped(id: string, tracking: string): Promise<void>;
+  markOrderDelivered(id: string): Promise<void>;
 
   // ── Reportes
   reportProduct(input: { product_id: string; reason: string; details: string }): Promise<void>;

@@ -73,3 +73,9 @@ export const REPORT_REASONS = [
   "Spam o duplicado",
   "Otro",
 ];
+
+/** Comisión de FLIPMARKET en ventas pagadas con tarjeta (Stripe Connect). */
+export const PLATFORM_FEE_PERCENT = 5;
+/** Importe mínimo que Stripe permite cobrar en euros (en céntimos). */
+export const MIN_CHARGE_CENTS = 50;
+export const platformFeeCents = (amountCents: number) => Math.round((amountCents * PLATFORM_FEE_PERCENT) / 100);
