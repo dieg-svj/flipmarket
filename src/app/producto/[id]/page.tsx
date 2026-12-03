@@ -89,7 +89,7 @@ function ProductView() {
               <ButtonLink href={`/cuenta/productos/${p.id}`} variant="dark" size="lg">Editar anuncio</ButtonLink>
             ) : p.status === "active" ? (
               <>
-                <Button size="lg" variant="dark" onClick={() => (user ? setModal("purchase") : needLogin())}><ShoppingBag className="h-4 w-4" /> Comprar</Button>
+                <Button size="lg" variant="dark" onClick={() => (user ? setModal("purchase") : needLogin())}><ShoppingBag className="h-4 w-4" /> Solicitar compra</Button>
                 <Button size="lg" variant="outline" onClick={() => (user ? setModal("question") : needLogin())}><MessageCircle className="h-4 w-4" /> Consultar</Button>
               </>
             ) : null}
@@ -177,8 +177,8 @@ function RequestModal({ open, kind, price, productId, onClose }: { open: boolean
         <Field label={kind === "purchase" ? "Mensaje (opcional)" : "Tu pregunta"}>
           <Textarea value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={1000} placeholder={kind === "purchase" ? "Ej.: ¿Podrías enviarlo esta semana?" : "Ej.: ¿Incluye la caja original?"} />
         </Field>
-        {kind === "purchase" && <Notice tone="pending">El pago entre comprador y vendedor (Stripe Connect) está pendiente de configuración. Acordad el pago una vez el vendedor acepte.</Notice>}
-        <Button type="submit" variant="dark" className="w-full" loading={busy}>Enviar</Button>
+        {kind === "purchase" && <Notice tone="pending">Esto no realiza ningún pago: envía tu oferta al vendedor. El pago dentro de FLIPMARKET (Stripe Connect) está pendiente de configuración; acordad el pago cuando el vendedor acepte.</Notice>}
+        <Button type="submit" variant="dark" className="w-full" loading={busy}>{kind === "purchase" ? "Enviar solicitud (sin pago)" : "Enviar"}</Button>
       </form>
     </Modal>
   );
