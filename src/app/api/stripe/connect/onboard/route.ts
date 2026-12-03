@@ -28,11 +28,10 @@ export async function POST(req: Request) {
       });
       accountId = acct.id;
     } catch (e) {
+      // El mensaje de Stripe no contiene datos sensibles y ayuda a saber qué falta configurar.
       const msg = (e as Error).message ?? "";
-      if (/connect/i.test(msg) && /sign(ed)? up|enable|platform/i.test(msg)) {
-        return json({ error: "Stripe Connect aún no está activado en la cuenta de Stripe de FLIPMARKET.", code: "connect_disabled" }, 503);
-      }
-      return json({ error: "No se pudo crear la cuenta de cobro en Stripe." }, 502);
+      console.error("connect onboard:", msg);
+      return json({ error: `Stripe no pudo crear la cuenta de cobro: ${msg}`, code: "stripe_error" }, 502);
     }
     const { error } = await admin.from("seller_accounts").insert({ user_id: user.id, stripe_account_id: accountId });
     if (error) return json({ error: "No se pudo guardar la cuenta de cobro." }, 500);
